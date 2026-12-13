@@ -1,0 +1,373 @@
+
+==========================================================================
+cts final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+cts final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+cts final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 17.57
+
+==========================================================================
+cts final report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 2.43 fmax = 411.01
+
+==========================================================================
+cts final report_clock_skew
+--------------------------------------------------------------------------
+Clock core_clock
+   0.09 source latency tx_cnt[14]$_DFFE_PN0P_/CK ^
+  -0.09 target latency tx_cnt[5]$_DFFE_PN0P_/CK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.20 setup skew
+
+
+==========================================================================
+cts final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rx_sync_d$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_sync$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1    5.94    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     8   19.34    0.02    0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.02    0.00    0.04 ^ clkbuf_3_6__f_clk/A (CLKBUF_X3)
+    11   19.79    0.02    0.05    0.09 ^ clkbuf_3_6__f_clk/Z (CLKBUF_X3)
+                                         clknet_3_6__leaf_clk (net)
+                  0.02    0.00    0.09 ^ rx_sync_d$_DFF_PN1_/CK (DFFS_X1)
+     1    1.16    0.01    0.09    0.18 v rx_sync_d$_DFF_PN1_/Q (DFFS_X1)
+                                         rx_sync_d (net)
+                  0.01    0.00    0.18 v rx_sync$_DFF_PN1_/D (DFFS_X1)
+                                  0.18   data arrival time
+
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1    5.94    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     8   19.34    0.02    0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.02    0.00    0.04 ^ clkbuf_3_6__f_clk/A (CLKBUF_X3)
+    11   19.79    0.02    0.05    0.09 ^ clkbuf_3_6__f_clk/Z (CLKBUF_X3)
+                                         clknet_3_6__leaf_clk (net)
+                  0.02    0.00    0.09 ^ rx_sync$_DFF_PN1_/CK (DFFS_X1)
+                          0.05    0.14   clock uncertainty
+                          0.00    0.14   clock reconvergence pessimism
+                          0.01    0.14   library hold time
+                                  0.14   data required time
+-----------------------------------------------------------------------------
+                                  0.14   data required time
+                                 -0.18   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+
+
+==========================================================================
+cts final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rx_byte_count[3]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_byte_count[3] (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1    5.94    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     8   19.34    0.02    0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.02    0.00    0.04 ^ clkbuf_3_3__f_clk/A (CLKBUF_X3)
+    11   19.97    0.02    0.05    0.09 ^ clkbuf_3_3__f_clk/Z (CLKBUF_X3)
+                                         clknet_3_3__leaf_clk (net)
+                  0.02    0.00    0.09 ^ rx_byte_count[3]$_DFFE_PN0P_/CK (DFFR_X1)
+     5    8.56    0.02    0.12    0.21 ^ rx_byte_count[3]$_DFFE_PN0P_/Q (DFFR_X1)
+                                         net16 (net)
+                  0.02    0.00    0.21 ^ output17/A (BUF_X1)
+     1    0.33    0.00    0.02    0.23 ^ output17/Z (BUF_X1)
+                                         rx_byte_count[3] (net)
+                  0.00    0.00    0.23 ^ rx_byte_count[3] (out)
+                                  0.23   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (propagated)
+                         -0.20   19.80   clock uncertainty
+                          0.00   19.80   clock reconvergence pessimism
+                         -2.00   17.80   output external delay
+                                 17.80   data required time
+-----------------------------------------------------------------------------
+                                 17.80   data required time
+                                 -0.23   data arrival time
+-----------------------------------------------------------------------------
+                                 17.57   slack (MET)
+
+
+
+==========================================================================
+cts final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rx_byte_count[3]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_byte_count[3] (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1    5.94    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     8   19.34    0.02    0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.02    0.00    0.04 ^ clkbuf_3_3__f_clk/A (CLKBUF_X3)
+    11   19.97    0.02    0.05    0.09 ^ clkbuf_3_3__f_clk/Z (CLKBUF_X3)
+                                         clknet_3_3__leaf_clk (net)
+                  0.02    0.00    0.09 ^ rx_byte_count[3]$_DFFE_PN0P_/CK (DFFR_X1)
+     5    8.56    0.02    0.12    0.21 ^ rx_byte_count[3]$_DFFE_PN0P_/Q (DFFR_X1)
+                                         net16 (net)
+                  0.02    0.00    0.21 ^ output17/A (BUF_X1)
+     1    0.33    0.00    0.02    0.23 ^ output17/Z (BUF_X1)
+                                         rx_byte_count[3] (net)
+                  0.00    0.00    0.23 ^ rx_byte_count[3] (out)
+                                  0.23   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (propagated)
+                         -0.20   19.80   clock uncertainty
+                          0.00   19.80   clock reconvergence pessimism
+                         -2.00   17.80   output external delay
+                                 17.80   data required time
+-----------------------------------------------------------------------------
+                                 17.80   data required time
+                                 -0.23   data arrival time
+-----------------------------------------------------------------------------
+                                 17.57   slack (MET)
+
+
+
+==========================================================================
+cts final report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+cts final max_slew_check_slack
+--------------------------------------------------------------------------
+0.06876298040151596
+
+==========================================================================
+cts final max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+cts final max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.3464
+
+==========================================================================
+cts final max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+cts final max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+cts final max_capacitance_check_slack
+--------------------------------------------------------------------------
+2.192283868789673
+
+==========================================================================
+cts final max_capacitance_check_limit
+--------------------------------------------------------------------------
+60.65370559692383
+
+==========================================================================
+cts final max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.0361
+
+==========================================================================
+cts final max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+cts final max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+cts final max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+cts final setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+cts final hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+cts final report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: rx_cnt[3]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_cnt[14]$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_3_3__f_clk/Z (CLKBUF_X3)
+   0.00    0.09 ^ rx_cnt[3]$_DFF_PN0_/CK (DFFR_X1)
+   0.11    0.19 v rx_cnt[3]$_DFF_PN0_/Q (DFFR_X1)
+   0.11    0.30 v _527_/ZN (OR4_X4)
+   0.11    0.41 v _570_/ZN (OR4_X4)
+   0.12    0.53 ^ _572_/ZN (OAI33_X1)
+   0.07    0.60 ^ place47/Z (BUF_X1)
+   0.02    0.63 v _576_/ZN (NOR4_X1)
+   0.05    0.67 ^ _577_/ZN (NOR3_X2)
+   0.02    0.69 v _578_/ZN (NAND2_X1)
+   0.00    0.69 v rx_cnt[14]$_DFF_PN0_/D (DFFR_X1)
+           0.69   data arrival time
+
+  20.00   20.00   clock core_clock (rise edge)
+   0.00   20.00   clock source latency
+   0.00   20.00 ^ clk (in)
+   0.04   20.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.05   20.09 ^ clkbuf_3_5__f_clk/Z (CLKBUF_X3)
+   0.00   20.09 ^ rx_cnt[14]$_DFF_PN0_/CK (DFFR_X1)
+  -0.20   19.89   clock uncertainty
+   0.00   19.89   clock reconvergence pessimism
+  -0.03   19.85   library setup time
+          19.85   data required time
+---------------------------------------------------------
+          19.85   data required time
+          -0.69   data arrival time
+---------------------------------------------------------
+          19.16   slack (MET)
+
+
+
+==========================================================================
+cts final report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: rx_sync_d$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_sync$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_3_6__f_clk/Z (CLKBUF_X3)
+   0.00    0.09 ^ rx_sync_d$_DFF_PN1_/CK (DFFS_X1)
+   0.09    0.18 v rx_sync_d$_DFF_PN1_/Q (DFFS_X1)
+   0.00    0.18 v rx_sync$_DFF_PN1_/D (DFFS_X1)
+           0.18   data arrival time
+
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.05    0.09 ^ clkbuf_3_6__f_clk/Z (CLKBUF_X3)
+   0.00    0.09 ^ rx_sync$_DFF_PN1_/CK (DFFS_X1)
+   0.05    0.14   clock uncertainty
+   0.00    0.14   clock reconvergence pessimism
+   0.01    0.14   library hold time
+           0.14   data required time
+---------------------------------------------------------
+           0.14   data required time
+          -0.18   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+
+==========================================================================
+cts final critical path target clock latency max path
+--------------------------------------------------------------------------
+0.0875
+
+==========================================================================
+cts final critical path target clock latency min path
+--------------------------------------------------------------------------
+0.0876
+
+==========================================================================
+cts final critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+cts final critical path delay
+--------------------------------------------------------------------------
+0.2330
+
+==========================================================================
+cts final critical path slack
+--------------------------------------------------------------------------
+17.5670
+
+==========================================================================
+cts final slack div critical path delay
+--------------------------------------------------------------------------
+7539.484979
+
+==========================================================================
+cts final report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.76e-05   9.94e-08   7.09e-06   3.48e-05  53.7%
+Combinational          2.01e-07   6.55e-07   1.13e-05   1.21e-05  18.7%
+Clock                  6.77e-06   1.06e-05   5.88e-07   1.80e-05  27.7%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.46e-05   1.14e-05   1.89e-05   6.49e-05 100.0%
+                          53.3%      17.5%      29.2%

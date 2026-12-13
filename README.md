@@ -46,11 +46,13 @@ flowchart LR
 Every stage is driven by OpenROAD's flow targets (`synth`, `floorplan`, `place`,
 `cts`, `route`, `finish`) with the design settings in `config/config.mk` and the
 timing constraints in `constraints/uart.sdc`. The stage-by-stage walkthrough,
-including what each report answers, is in [`docs/flow.md`](docs/flow.md).
+including what each report answers, is in [`docs/flow.md`](docs/flow.md). The
+full stage-by-stage QoR progression, routing statistics and clock tree data are
+in [`docs/results.md`](docs/results.md).
 
 ## Quality of results
 
-### Timing (post-route, `reports/6_finish.rpt`)
+### Timing (post-route, `reports/stages/6_finish.rpt`)
 
 | Check | Result |
 |---|---|
@@ -141,14 +143,19 @@ uart-asic-flow/
 ├── rtl/uart_top.v            # synthesizable UART + self-checking testbench
 ├── scripts/run_orfs.sh       # one-command reproduction
 ├── results/                  # final GDS, DEF, netlist, SPEF, SDC
-├── reports/                  # signoff report, synthesis stats, metrics JSON
+├── reports/
+│   ├── stages/               # per-stage STA/DRC reports (8 files)
+│   ├── metrics/              # per-stage metrics JSON from the run (16 files)
+│   ├── synth_stat.txt        # synthesis cell statistics
+│   └── synth_check.txt       # Yosys structural check
 ├── images/                   # layout, routing, clock tree, IR drop views
-└── docs/flow.md              # stage-by-stage methodology
+├── docs/flow.md              # stage-by-stage methodology
+└── docs/results.md           # full QoR breakdown per stage
 ```
 
 `results/6_final.*` is the delivered database: GDSII stream, DEF, gate-level
-Verilog, parasitics (SPEF) and the final SDC. `reports/metrics.json` holds the
-machine-readable QoR numbers used in the tables above.
+Verilog, parasitics (SPEF) and the final SDC. `reports/metrics/6_report.json`
+holds the machine-readable QoR numbers used in the tables above.
 
 ## Scope and limitations
 

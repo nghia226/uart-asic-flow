@@ -100,8 +100,8 @@ final database is written:
 
 STA is re-run on the extracted parasitics, power is estimated, IR drop is
 analyzed with the PDN model, and a final LEC run confirms the merged netlist is
-equivalent. All checks are summarized in `reports/6_finish.rpt` and
-`reports/metrics.json`.
+equivalent. All checks are summarized in `reports/stages/6_finish.rpt` and
+`reports/metrics/6_report.json`; see `docs/results.md` for the full breakdown.
 
 ## 8. Reading the signoff numbers
 

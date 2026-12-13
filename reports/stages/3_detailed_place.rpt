@@ -1,0 +1,336 @@
+
+==========================================================================
+detailed place report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+detailed place report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+detailed place report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 17.52
+
+==========================================================================
+detailed place report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 2.48 fmax = 403.28
+
+==========================================================================
+detailed place report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rx_sync_d$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_sync$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ rx_sync_d$_DFF_PN1_/CK (DFFS_X1)
+     1    1.16    0.01    0.08    0.08 v rx_sync_d$_DFF_PN1_/Q (DFFS_X1)
+                                         rx_sync_d (net)
+                  0.01    0.00    0.08 v rx_sync$_DFF_PN1_/D (DFFS_X1)
+                                  0.08   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.05    0.05   clock uncertainty
+                          0.00    0.05   clock reconvergence pessimism
+                                  0.05 ^ rx_sync$_DFF_PN1_/CK (DFFS_X1)
+                          0.00    0.05   library hold time
+                                  0.05   data required time
+-----------------------------------------------------------------------------
+                                  0.05   data required time
+                                 -0.08   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+
+
+==========================================================================
+detailed place report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: tx_valid (input port clocked by core_clock)
+Endpoint: tx_frame[4]$_DFFE_PN1P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          2.00    2.00 v input external delay
+     1    1.11    0.00    0.00    2.00 v tx_valid (in)
+                                         tx_valid (net)
+                  0.00    0.00    2.00 v input13/A (BUF_X1)
+     4    6.53    0.01    0.03    2.03 v input13/Z (BUF_X1)
+                                         net12 (net)
+                  0.01    0.00    2.03 v _678_/C2 (OAI221_X1)
+     1    1.12    0.03    0.03    2.06 ^ _678_/ZN (OAI221_X1)
+                                         _281_ (net)
+                  0.03    0.00    2.06 ^ place46/A (BUF_X1)
+    17   36.37    0.08    0.11    2.17 ^ place46/Z (BUF_X1)
+                                         net45 (net)
+                  0.08    0.00    2.18 ^ _701_/S (MUX2_X1)
+     1    1.46    0.01    0.06    2.24 v _701_/Z (MUX2_X1)
+                                         _082_ (net)
+                  0.01    0.00    2.24 v tx_frame[4]$_DFFE_PN1P_/D (DFFS_X1)
+                                  2.24   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                         -0.20   19.80   clock uncertainty
+                          0.00   19.80   clock reconvergence pessimism
+                                 19.80 ^ tx_frame[4]$_DFFE_PN1P_/CK (DFFS_X1)
+                         -0.04   19.76   library setup time
+                                 19.76   data required time
+-----------------------------------------------------------------------------
+                                 19.76   data required time
+                                 -2.24   data arrival time
+-----------------------------------------------------------------------------
+                                 17.52   slack (MET)
+
+
+
+==========================================================================
+detailed place report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: tx_valid (input port clocked by core_clock)
+Endpoint: tx_frame[4]$_DFFE_PN1P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          2.00    2.00 v input external delay
+     1    1.11    0.00    0.00    2.00 v tx_valid (in)
+                                         tx_valid (net)
+                  0.00    0.00    2.00 v input13/A (BUF_X1)
+     4    6.53    0.01    0.03    2.03 v input13/Z (BUF_X1)
+                                         net12 (net)
+                  0.01    0.00    2.03 v _678_/C2 (OAI221_X1)
+     1    1.12    0.03    0.03    2.06 ^ _678_/ZN (OAI221_X1)
+                                         _281_ (net)
+                  0.03    0.00    2.06 ^ place46/A (BUF_X1)
+    17   36.37    0.08    0.11    2.17 ^ place46/Z (BUF_X1)
+                                         net45 (net)
+                  0.08    0.00    2.18 ^ _701_/S (MUX2_X1)
+     1    1.46    0.01    0.06    2.24 v _701_/Z (MUX2_X1)
+                                         _082_ (net)
+                  0.01    0.00    2.24 v tx_frame[4]$_DFFE_PN1P_/D (DFFS_X1)
+                                  2.24   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                         -0.20   19.80   clock uncertainty
+                          0.00   19.80   clock reconvergence pessimism
+                                 19.80 ^ tx_frame[4]$_DFFE_PN1P_/CK (DFFS_X1)
+                         -0.04   19.76   library setup time
+                                 19.76   data required time
+-----------------------------------------------------------------------------
+                                 19.76   data required time
+                                 -2.24   data arrival time
+-----------------------------------------------------------------------------
+                                 17.52   slack (MET)
+
+
+
+==========================================================================
+detailed place report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+detailed place max_slew_check_slack
+--------------------------------------------------------------------------
+0.06701120734214783
+
+==========================================================================
+detailed place max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+detailed place max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.3375
+
+==========================================================================
+detailed place max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+detailed place max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+detailed place max_capacitance_check_slack
+--------------------------------------------------------------------------
+1.5196787118911743
+
+==========================================================================
+detailed place max_capacitance_check_limit
+--------------------------------------------------------------------------
+60.65370559692383
+
+==========================================================================
+detailed place max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.0251
+
+==========================================================================
+detailed place max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+detailed place max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+detailed place max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+detailed place setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+detailed place hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+detailed place report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: rx_cnt[3]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_byte_count[7]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ rx_cnt[3]$_DFF_PN0_/CK (DFFR_X1)
+   0.10    0.10 v rx_cnt[3]$_DFF_PN0_/Q (DFFR_X1)
+   0.11    0.21 v _527_/ZN (OR4_X4)
+   0.08    0.28 ^ _530_/ZN (NOR4_X4)
+   0.08    0.36 ^ _624_/ZN (AND2_X1)
+   0.14    0.50 ^ _710_/ZN (AND3_X1)
+   0.05    0.55 v _904_/ZN (NAND4_X1)
+   0.05    0.59 v _905_/ZN (XNOR2_X1)
+   0.00    0.59 v rx_byte_count[7]$_DFFE_PN0P_/D (DFFR_X1)
+           0.59   data arrival time
+
+  20.00   20.00   clock core_clock (rise edge)
+   0.00   20.00   clock network delay (ideal)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+          19.80 ^ rx_byte_count[7]$_DFFE_PN0P_/CK (DFFR_X1)
+  -0.04   19.76   library setup time
+          19.76   data required time
+---------------------------------------------------------
+          19.76   data required time
+          -0.59   data arrival time
+---------------------------------------------------------
+          19.16   slack (MET)
+
+
+
+==========================================================================
+detailed place report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: rx_sync_d$_DFF_PN1_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: rx_sync$_DFF_PN1_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ rx_sync_d$_DFF_PN1_/CK (DFFS_X1)
+   0.08    0.08 v rx_sync_d$_DFF_PN1_/Q (DFFS_X1)
+   0.00    0.08 v rx_sync$_DFF_PN1_/D (DFFS_X1)
+           0.08   data arrival time
+
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.05    0.05   clock uncertainty
+   0.00    0.05   clock reconvergence pessimism
+           0.05 ^ rx_sync$_DFF_PN1_/CK (DFFS_X1)
+   0.00    0.05   library hold time
+           0.05   data required time
+---------------------------------------------------------
+           0.05   data required time
+          -0.08   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+
+==========================================================================
+detailed place critical path target clock latency max path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+detailed place critical path target clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+detailed place critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+detailed place critical path delay
+--------------------------------------------------------------------------
+2.2391
+
+==========================================================================
+detailed place critical path slack
+--------------------------------------------------------------------------
+17.5204
+
+==========================================================================
+detailed place slack div critical path delay
+--------------------------------------------------------------------------
+782.475102
+
+==========================================================================
+detailed place report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.78e-05   9.86e-08   7.09e-06   3.50e-05  74.3%
+Combinational          2.01e-07   6.55e-07   1.13e-05   1.21e-05  25.7%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.80e-05   7.54e-07   1.83e-05   4.71e-05 100.0%
+                          59.5%       1.6%      38.9%
