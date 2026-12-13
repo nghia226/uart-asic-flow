@@ -1,0 +1,62 @@
+
+23. Printing statistics.
+
+=== uart_top ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      595        -      595        - wires
+      619        -      619        - wire bits
+       77        -       77        - public wires
+      101        -      101        - public wire bits
+       11        -       11        - ports
+       35        -       35        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+      510  968.506      510  968.506 cells
+       15    15.96       15    15.96   AND2_X1
+       10     13.3       10     13.3   AND3_X1
+        1    1.596        1    1.596   AND4_X1
+        1    2.394        1    2.394   AOI211_X2
+       38   40.432       38   40.432   AOI21_X1
+        2    3.724        2    3.724   AOI21_X2
+        3    4.788        3    4.788   AOI221_X1
+        3     3.99        3     3.99   AOI22_X1
+       36   28.728       36   28.728   BUF_X1
+        5     9.31        5     9.31   BUF_X4
+        2    1.596        2    1.596   CLKBUF_X1
+       72   383.04       72   383.04   DFFR_X1
+       15     79.8       15     79.8   DFFS_X1
+       10     26.6       10     26.6   HA_X1
+       35    18.62       35    18.62   INV_X1
+        1    0.532        1    0.532   LOGIC0_X1
+       47   87.514       47   87.514   MUX2_X1
+       49   39.102       49   39.102   NAND2_X1
+       17   18.088       17   18.088   NAND3_X1
+        9    11.97        9    11.97   NAND4_X1
+       28   22.344       28   22.344   NOR2_X1
+        8    8.512        8    8.512   NOR3_X1
+        2    3.724        2    3.724   NOR3_X2
+        2    7.448        2    7.448   NOR3_X4
+        5     6.65        5     6.65   NOR4_X1
+        1    4.788        1    4.788   NOR4_X4
+        2    4.788        2    4.788   OAI211_X2
+       46   48.944       46   48.944   OAI21_X1
+        2    3.192        2    3.192   OAI221_X1
+        5     6.65        5     6.65   OAI22_X1
+        1    2.394        1    2.394   OAI22_X2
+        1    1.862        1    1.862   OAI33_X1
+        6    6.384        6    6.384   OR2_X1
+        8    10.64        8    10.64   OR3_X1
+        1    1.862        1    1.862   OR4_X2
+        2    6.916        2    6.916   OR4_X4
+       12   19.152       12   19.152   XNOR2_X1
+        7   11.172        7   11.172   XOR2_X1
+
+   Chip area for module '\uart_top': 968.506000
+     of which used for sequential elements: 462.840000 (47.79%)
+
