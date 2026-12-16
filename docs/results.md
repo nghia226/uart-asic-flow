@@ -86,7 +86,7 @@ topology.
 
 | Clock distribution | Clock tree on layout |
 |---|---|
-| ![Clock distribution](images/cts_clock.webp) | ![Clock tree layout](images/cts_clock_layout.webp) |
+| ![Clock distribution](../images/cts_clock.webp) | ![Clock tree layout](../images/cts_clock_layout.webp) |
 
 ## Synthesis cell mix (top cells)
 
